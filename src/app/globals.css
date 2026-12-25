@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#dfe7ee, #0e1a2b);
+  --sheet: light-dark(#f7fafc, #15243a);
+  --slip: light-dark(#ffffff, #203451);
+  --line: light-dark(#bccad7, #34496a);
+  --ink: light-dark(#14243a, #eaf1f8);
+  --faded: light-dark(#4b6078, #a3b6cc);
+  --post: light-dark(#1b4fa0, #2f66bf);
+  --link: light-dark(#1b4fa0, #9cc2ff);
+  --waiting: light-dark(#ffd84d, #f2c230);
+  --stop: light-dark(#ad2424, #ff9c93);
+}
+
+@theme inline {
+  --font-sans: 'Familjen Grotesk Variable', system-ui, sans-serif;
+  --color-desk: var(--desk);
+  --color-sheet: var(--sheet);
+  --color-slip: var(--slip);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-faded: var(--faded);
+  --color-post: var(--post);
+  --color-link: var(--link);
+  --color-waiting: var(--waiting);
+  --color-stop: var(--stop);
+}
+
+body {
+  background: var(--desk);
+  color: var(--ink);
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* A slip that has just left the waiting tray settles into the conversation. */
+@keyframes settle {
+  from {
+    transform: translateY(0.75rem);
+  }
+}
+
+.settle {
+  animation: settle 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settle {
+    animation: none;
+  }
+}

@@ -1,0 +1,15 @@
+# Free plan: the service sleeps when idle and its disk is cleared on every restart.
+# Clients notice the new database and keep any unsent messages.
+services:
+  - type: web
+    name: pigeonhole-chat
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0

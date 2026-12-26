@@ -89,6 +89,8 @@ tests/    Unit, integration and browser tests
 
 The page and the WebSocket run in one Node.js process, so it needs a host that keeps processes running and allows WebSocket connections. Set `PORT` and `DATABASE_PATH`, and put the database on a disk that survives restarts.
 
+The included [render.yaml](render.yaml) sets it up on Render's free plan. That plan clears the disk on every restart, so it suits a demo rather than real use.
+
 ## Licence
 
 [MIT](LICENSE)

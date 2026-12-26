@@ -13,7 +13,8 @@ export function Composer({ roomId, roomName }: { roomId: string; roomName: strin
     if (!text) return
     setBody('')
     lastTyping.current = 0
-    void engine.sendMessage(roomId, text)
+    // If this device cannot save it, for example because storage is full, give the text back.
+    engine.sendMessage(roomId, text).catch(() => setBody((current) => current || text))
   }
 
   return (

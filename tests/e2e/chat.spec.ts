@@ -68,6 +68,8 @@ test('the page reopens without a network, with history and unsent messages', asy
   await ana.reload()
   await expect(log(ana).getByText('Saved before the network went')).toBeVisible()
   await write(ana, 'Written with no network')
+  // The tray reads from IndexedDB, so once it shows the message, the message is saved.
+  await expect(tray(ana)).toContainText('Written with no network')
   await ana.reload()
   await expect(tray(ana)).toContainText('Written with no network')
 

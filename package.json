@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "tsx server/index.ts",
     "build": "next build",
-    "start": "NODE_ENV=production tsx server/index.ts",
+    "start": "NODE_ENV=production node --import tsx server/index.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
